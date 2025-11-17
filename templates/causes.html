@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Causes of Diabetic Retinopathy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        html, body {
+    overflow-x: hidden;  /* Prevent horizontal scroll */
+}
+
+        body { margin: 0; font-family: Arial, sans-serif; background: #f0f7f7; }
+         /* NAVBAR */
+        .navbar {
+            background: #0b60d4;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        /* FIXED NAVBAR */
+/* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #0b60d4;
+            color: white;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            z-index: 9999;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 18px;
+            padding: 6px 12px;
+            text-decoration: none;
+            font-size: 17px;
+            border-radius: 6px;
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            background: white;
+            color: #0b60d4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        body { padding-top: 65px; }
+         /* SIDEBAR STYLING */
+.sidebar {
+    position: fixed;
+    top: 65px; /* below navbar */
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 65px);
+    background: #0b60d4;
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.12);
+    overflow-y: auto;
+}
+
+/* COMMON SIDEBAR LINK STYLE */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 8px 10px;
+    transition: 0.25s ease;
+}
+
+/* HOVER EFFECT */
+.sidebar a:hover {
+    background: white;
+    color: #0b60d4;
+    transform: translateX(6px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebar a:hover i {
+    color: #0b60d4;
+}
+
+/* ICON COLOR */
+.sidebar i {
+    font-size: 20px;
+    transition: 0.25s ease;
+}
+
+/* ACTIVE PAGE HIGHLIGHT */
+.sidebar a.active {
+    background: #ffffff;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    transform: translateX(6px);
+}
+
+.sidebar a.active i {
+    color: #0b60d4;
+}
+
+/* NAVBAR HOVER BUTTONS */
+.nav-links a {
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.25s ease;
+}
+
+.nav-links a:hover {
+    background: #ffffff;
+    color: #0b60d4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* NAVBAR ACTIVE */
+.nav-links a.active-nav {
+    background: white;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+
+        .content {
+            margin-left: 300px; margin-top: 40px; margin-bottom: 40px;
+            width: 70%; background: white; padding: 40px;
+            border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.1);}
+        h1 { font-size: 32px; color: #0b60d4; }
+
+        p, li { font-size: 18px; line-height: 30px; color: #333; }
+
+        #topBtn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #0b60d4; color: white;
+            border: none; border-radius: 50%; width: 55px; height: 55px;
+            font-size: 22px; cursor: pointer; display: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Diabetic Retinopathy Predictor</h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dr" class="active-nav">About</a>
+           <a href="{{ url_for('predict') }}">Prediction</a> 
+            
+
+        </div>
+    </div>
+
+    <div class="sidebar">
+       <a href="/dr"><i class="fa-solid fa-disease"></i> Diabetic Retinopathy</a>
+       <a href="/structure"><i class="fa-solid fa-eye"></i> Structure</a>
+<a href="/diagnosis"><i class="fa-solid fa-stethoscope"></i> How It Is Diagnosed</a>
+<a href="/symptoms"><i class="fa-solid fa-heart-pulse"></i> Symptoms</a>
+<a href="/causes" class="active"><i class="fa-solid fa-circle-info"></i> Causes</a>
+<a href="/prevention"><i class="fa-solid fa-shield-heart"></i> Prevention</a>
+<a href="/treatment"><i class="fa-solid fa-syringe"></i> Treatment</a>
+
+    </div>
+
+    <div class="content">
+        <h1>Causes of Diabetic Retinopathy</h1>
+
+        <p>
+            Diabetic Retinopathy is caused by prolonged high blood sugar levels, which damage the delicate 
+            blood vessels in the retina. Over time, these vessels weaken, leak, or become blocked, leading 
+            to reduced oxygen supply and abnormal vessel growth.
+        </p>
+
+<h2>1. High Blood Sugar (Hyperglycemia)</h2>
+<p>This is the primary cause of diabetic retinopathy.</p>
+<ul>
+    <li>High blood sugar damages the walls of small retinal blood vessels.</li>
+    <li>These vessels become weak and develop microaneurysms.</li>
+    <li>Fluid, blood, and lipids leak into the retina.</li>
+    <li>Reduced oxygen supply leads to abnormal new blood vessel growth.</li>
+</ul>
+
+<h2>2. High Blood Pressure (Hypertension)</h2>
+<p>High BP increases stress on already weakened retinal vessels.</p>
+<ul>
+    <li>Faster progression of retinopathy</li>
+    <li>More leakage and bleeding</li>
+    <li>Increased risk of macular swelling</li>
+</ul>
+
+<h2>3. High Cholesterol Levels</h2>
+<ul>
+    
+    <li>Increases retinal swelling.</li>
+    <li>Damages retinal layers further.</li>
+    <li>Worsens macular edema and central vision impairment(harm).</li>
+</ul>
+
+<h2>4. Duration of Diabetes</h2>
+<ul>
+    <li>The longer a person has diabetes, the higher the risk of retinopathy.</li>
+    <li>After 20 years of diabetes, most patients develop retinal changes.</li>
+    <li>Both Type 1 and Type 2 diabetes increase risk.</li>
+</ul>
+
+<h2>5. Kidney Disease (Diabetic Nephropathy)</h2>
+<p>Kidneys and eyes share similar microvascular structures.</p>
+<ul>
+    <li>Kidney damage causes toxin buildup.</li>
+    <li>Blood pressure rises.</li>
+    <li>Retinal vessel damage worsens.</li>
+    <li>Retinopathy progresses faster with kidney disease.</li>
+</ul>
+
+<h2>6. Smoking</h2>
+<p>Smoking reduces oxygen supply and increases inflammation.</p>
+<ul>
+    <li>Rapid vessel blockage</li>
+    <li>Higher leakage</li>
+    <li>Greater risk of abnormal vessel formation</li>
+    <li>Overall increased risk of blindness in diabetics</li>
+</ul>
+
+    </div>
+
+    <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+    <script>
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = function () {
+            topBtn.style.display = document.documentElement.scrollTop > 300 ? "block" : "none";
+        };
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    </script>
+
+</body>
+</html>

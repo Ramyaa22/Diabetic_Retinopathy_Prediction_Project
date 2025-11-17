@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title if title else "Diabetic Retinopathy Predictor" }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef5ff;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0b60d4;
+    height: 85px;
+    padding: 0 35px;
+}
+
+.navbar a {
+    text-decoration: none;   /* removes underline */
+}
+
+        nav {
+            background-color: #0b60d4;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+       .nav-links a {
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.25s ease;
+}
+
+
+
+        .nav-links a:hover {
+    background: #ffffff;
+    color: #0b60d4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .nav-links a.active-nav {
+    background: white;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Diabetic Retinopathy Predictor</div>
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('predict') }}" class="active-nav">Prediction</a>
+    </div>
+</nav>
+
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

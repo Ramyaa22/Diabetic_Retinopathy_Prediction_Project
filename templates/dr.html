@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetic Retinopathy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        html, body {
+    overflow-x: hidden;
+}
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7f7;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background:  #0b60d4;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* FIXED NAVBAR */
+/* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #0b60d4;
+            color: white;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            z-index: 9999;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 18px;
+            padding: 6px 12px;
+            text-decoration: none;
+            font-size: 17px;
+            border-radius: 6px;
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            background: white;
+            color: #0b60d4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        body { padding-top: 65px; }
+
+
+        /* SIDEBAR STYLING */
+.sidebar {
+    position: fixed;
+    top: 65px; /* below navbar */
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 65px);
+    background: #0b60d4;
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.12);
+    overflow-y: auto;
+}
+
+/* COMMON SIDEBAR LINK STYLE */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 8px 10px;
+    transition: 0.25s ease;
+}
+
+/* HOVER EFFECT */
+.sidebar a:hover {
+    background: white;
+    color: #0b60d4;
+    transform: translateX(6px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebar a:hover i {
+    color: #0b60d4;
+}
+
+/* ICON COLOR */
+.sidebar i {
+    font-size: 20px;
+    transition: 0.25s ease;
+}
+
+/* ACTIVE PAGE HIGHLIGHT */
+.sidebar a.active {
+    background: #ffffff;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    transform: translateX(6px);
+}
+
+.sidebar a.active i {
+    color: #0b60d4;
+}
+
+/* NAVBAR HOVER BUTTONS */
+.nav-links a {
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.25s ease;
+}
+
+.nav-links a:hover {
+    background: #ffffff;
+    color: #0b60d4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* NAVBAR ACTIVE */
+.nav-links a.active-nav {
+    background: white;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+
+
+
+        /* MAIN CONTENT */
+        .container, .content {
+    margin-left: 300px;   /* Sidebar width 250 + 20px spacing */
+    margin-right: 40px;   /* Prevent overflow space */
+            width: 70%;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        }
+        
+
+
+        h1 {
+            font-size: 32px;
+            color: #0b60d4;
+        }
+
+        p, li {
+            font-size: 18px;
+            line-height: 30px;
+            color: #333;
+        }
+
+        /* BACK TO TOP BUTTON */
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0b60d4;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 22px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>Diabetic Retinopathy Predictor</h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dr" class="active-nav">About</a>
+            <a href="{{ url_for('predict') }}">Prediction</a> 
+            
+
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+       <a href="/dr" class="active"><i class="fa-solid fa-disease"></i> Diabetic Retinopathy</a>
+       <a href="/structure"><i class="fa-solid fa-eye"></i> Structure</a>
+<a href="/diagnosis"><i class="fa-solid fa-stethoscope"></i> How It Is Diagnosed</a>
+<a href="/symptoms"><i class="fa-solid fa-heart-pulse"></i> Symptoms</a>
+<a href="/causes"><i class="fa-solid fa-circle-info"></i> Causes</a>
+<a href="/prevention"><i class="fa-solid fa-shield-heart"></i> Prevention</a>
+<a href="/treatment"><i class="fa-solid fa-syringe"></i> Treatment</a>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <h1>Diabetic Retinopathy</h1>
+        <p>
+            Diabetic Retinopathy is a diabetes-related eye disease that affects the retina.
+            It affects the retina, which is the light-sensitive layer at the back of the eye that helps you see. When blood sugar stays high for a long time, it damages the tiny blood vessels in the retina. This leads to vision problems and, if not treated, can cause blindness.
+            High blood sugar damages the delicate blood vessels, causing bleeding, swelling, or abnormal vessel growth. Without early treatment,it can lead to permanent vision loss.
+
+        </p>
+
+        <p>
+            There are two main stages:
+        </p>
+
+       
+
+        <ul>
+             <h3>Stage-1</h3>
+            <li><b>Non-proliferative Diabetic Retinopathy (NPDR):</b> Early stage with mild blood vessel damage.</br>
+             <ul>
+            <li><b>Microaneurysms:</b> small balloon-like bulges in blood vessels.</li>
+            <li><b>Hemorrhages:</b> tiny spots of bleeding.</li>
+            <li><b>Hard exudates:</b> yellowish deposits of fat and protein.</li>
+            <li><b>Cotton wool spots:</b> white spots caused by reduced blood flow.</li>
+            <li><b>Macular edema:</b> swelling in the central part of the retina (the macula), leading to blurred vision.</li>
+        </ul>
+            </li>
+            <h3>Stage-2</h3>
+
+            <li><b>Proliferative Diabetic Retinopathy (PDR):</b> This is the advanced and most dangerous stage.</li>
+            <ul>
+                <li>The retina becomes oxygen-starved.</li>
+            <li>The eye begins to grow new blood vessels to supply oxygen.</li>
+            <li>These new vessels are abnormal and fragile.</li>
+            <li>They break easily and bleed into the vitreous (the gel inside the eye).</li>
+            <li>Scar tissue forms and can pull the retina off its position, leading to retinal detachment.</li>
+            <li>If untreated, PDR can cause sudden and permanent blindness.</li>
+        </ul>
+
+        </ul>
+
+    
+        
+
+    </div>
+</div>
+
+<style>
+/* COLLAPSE BUTTON */
+.collapse-btn {
+    background: #1d4fb8;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+.collapse-btn:hover {
+    background: #163f95;
+}
+
+/* CONTAINER */
+.retina-container {
+    display: none;
+    animation: fadeIn 0.6s ease;
+}
+
+/* TITLES */
+.retina-title {
+    color: #1d4fb8;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* SIDE BY SIDE IMAGES */
+.side-by-side {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.retina-box {
+    width: 48%;
+    text-align: center;
+}
+
+.retina-img {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: popIn 0.8s ease;
+}
+
+/* LABEL TITLES */
+.label {
+    font-size: 22px;
+    color: #1d4fb8;
+    margin-bottom: 15px;
+}
+
+/* ARROW LABELS */
+.arrow {
+    position: absolute;
+    background: rgba(29, 79, 184, 0.9);
+    color: white;
+    padding: 4px 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    transform: translate(-50%, -50%);
+    animation: fadeUp 1.2s ease;
+}
+
+/* Position arrows (you can adjust if needed) */
+.arrow1 { top: 35%; left: 55%; }
+.arrow2 { top: 55%; left: 70%; }
+
+.arrow3 { top: 40%; left: 60%; }
+.arrow4 { top: 65%; left: 50%; }
+
+/* IMAGE WRAPPER */
+.image-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* ANIMATIONS */
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+
+<script>
+function toggleRetinaSection() {
+    let sec = document.getElementById("retina-section");
+    let btn = document.querySelector(".collapse-btn");
+
+    if (sec.style.display === "none" || sec.style.display === "") {
+        sec.style.display = "block";
+        btn.innerHTML = "Retina Structure ▲";
+    } else {
+        sec.style.display = "none";
+        btn.innerHTML = "Retina Structure ▼";
+    }
+}
+</script>
+
+
+    </div>
+
+   
+
+    <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+    <script>
+        let topBtn = document.getElementById("topBtn");
+
+        window.onscroll = function () {
+            if (document.documentElement.scrollTop > 300)
+                topBtn.style.display = "block";
+            else
+                topBtn.style.display = "none";
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+
+</body>
+</html>

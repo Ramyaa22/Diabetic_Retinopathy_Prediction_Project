@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Treatment for Diabetic Retinopathy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        html, body {
+    overflow-x: hidden;  /* Prevent horizontal scroll */
+}
+
+        body { margin: 0; font-family: Arial, sans-serif; background: #f0f7f7; }
+        .navbar { background: #0b60d4; padding: 15px 30px; color: white;
+                  display: flex; justify-content: space-between; align-items: center; }
+
+                  /* FIXED NAVBAR */
+/* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #0b60d4;
+            color: white;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            z-index: 9999;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 18px;
+            padding: 6px 12px;
+            text-decoration: none;
+            font-size: 17px;
+            border-radius: 6px;
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            background: white;
+            color: #0b60d4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        body { padding-top: 65px; }
+          /* SIDEBAR STYLING */
+.sidebar {
+    position: fixed;
+    top: 65px; /* below navbar */
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 65px);
+    background: #0b60d4;
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.12);
+    overflow-y: auto;
+}
+
+/* COMMON SIDEBAR LINK STYLE */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 8px 10px;
+    transition: 0.25s ease;
+}
+
+/* HOVER EFFECT */
+.sidebar a:hover {
+    background: white;
+    color: #0b60d4;
+    transform: translateX(6px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebar a:hover i {
+    color: #0b60d4;
+}
+
+/* ICON COLOR */
+.sidebar i {
+    font-size: 20px;
+    transition: 0.25s ease;
+}
+
+/* ACTIVE PAGE HIGHLIGHT */
+.sidebar a.active {
+    background: #ffffff;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    transform: translateX(6px);
+}
+
+.sidebar a.active i {
+    color: #0b60d4;
+}
+
+/* NAVBAR HOVER BUTTONS */
+.nav-links a {
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.25s ease;
+}
+
+.nav-links a:hover {
+    background: #ffffff;
+    color: #0b60d4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* NAVBAR ACTIVE */
+.nav-links a.active-nav {
+    background: white;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+
+
+        .content {
+            margin-left: 300px; margin-top: 40px; margin-bottom: 40px;
+            width: 70%; background: white; padding: 40px;
+            border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.1);}
+        h1 { font-size: 32px; color: #0b60d4; }
+
+        p, li { font-size: 18px; line-height: 30px; color: #333; }
+
+        #topBtn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #0b60d4 color: white; border: none;
+            border-radius: 50%; width: 55px; height: 55px;
+            font-size: 22px; cursor: pointer; display: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);}
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Diabetic Retinopathy Predictor</h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dr" class="active-nav">About</a>
+            <a href="{{ url_for('predict') }}">Prediction</a> 
+         
+
+        </div>
+    </div>
+
+    <div class="sidebar">
+       <a href="/dr"><i class="fa-solid fa-disease"></i> Diabetic Retinopathy</a>
+       <a href="/structure"><i class="fa-solid fa-eye"></i> Structure</a>
+<a href="/diagnosis"><i class="fa-solid fa-stethoscope"></i> How It Is Diagnosed</a>
+<a href="/symptoms"><i class="fa-solid fa-heart-pulse"></i> Symptoms</a>
+<a href="/causes"><i class="fa-solid fa-circle-info"></i> Causes</a>
+<a href="/prevention"><i class="fa-solid fa-shield-heart"></i> Prevention</a>
+<a href="/treatment" class="active"><i class="fa-solid fa-syringe"></i> Treatment</a>
+
+    </div>
+
+    <div class="content">
+        <h1>Treatment for Diabetic Retinopathy</h1>
+
+        <p>
+            Treatment for Diabetic Retinopathy depends on the stage and severity of the disease. Early-stage 
+            retinopathy may only require monitoring and better management of blood sugar levels, while advanced 
+            stages may need medical or surgical intervention to prevent vision loss.
+        </p>
+
+<h2>1. Treatment for Early Stage (NPDR)</h2>
+<ul>
+    <li>Strict control of blood sugar levels.</li>
+    <li>Maintaining normal blood pressure and cholesterol.</li>
+    <li>Regular eye checkups to monitor disease progression.</li>
+</ul>
+
+<h2>2. Treatment for Advanced Stage (PDR)</h2>
+
+<h3>• Laser Treatment (Photocoagulation)</h3>
+<ul>
+    <li>Used to seal leaking blood vessels, reduces swelling, and prevents the growth of abnormal vessels..</li>
+    <li>It is one of the most effective treatments to slow disease progression.</li>
+    <li>Helps prevent severe vision loss.</li>
+</ul>
+
+<h3>• Anti-VEGF Injections</h3>
+<ul>
+    <li>Medication is injected directly into the eye.</li>
+    <li>Reduces abnormal vessel growth and swelling.</li>
+    <li>Common drugs include:</li>
+    <ul>
+        <li>Ranibizumab</li>
+        <li>Bevacizumab</li>
+        <li>Aflibercept</li>
+    </ul>
+</ul>
+
+<h3>• Vitrectomy Surgery</h3>
+<ul>
+    <li>This surgical procedure removes blood clots</li>
+    <li>Helps treat retinal detachment.</li>
+    <li>Used when there is severe bleeding or scarring.</li>
+
+</ul>
+    </div>
+
+    <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+    <script>
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = function () {
+            topBtn.style.display = document.documentElement.scrollTop > 300 ? "block" : "none";
+        };
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    </script>
+
+</body>
+</html>

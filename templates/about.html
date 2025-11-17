@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Diabetic Retinopathy</title>
+
+    <!-- FONT AWESOME FOR ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7f7;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #0b60d4;
+            color: white;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            z-index: 9999;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 18px;
+            padding: 6px 12px;
+            text-decoration: none;
+            font-size: 17px;
+            border-radius: 6px;
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            background: white;
+            color: #0b60d4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        body { padding-top: 65px; }
+          /* SIDEBAR STYLING */
+.sidebar {
+    position: fixed;
+    top: 65px; /* below navbar */
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 65px);
+    background: #0b60d4;
+    padding-top: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.12);
+    overflow-y: auto;
+}
+
+/* COMMON SIDEBAR LINK STYLE */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 8px 10px;
+    transition: 0.25s ease;
+}
+
+/* HOVER EFFECT */
+.sidebar a:hover {
+    background: white;
+    color: #0b60d4;
+    transform: translateX(6px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebar a:hover i {
+    color: #0b60d4;
+}
+
+/* ICON COLOR */
+.sidebar i {
+    font-size: 20px;
+    transition: 0.25s ease;
+}
+
+/* ACTIVE PAGE HIGHLIGHT */
+.sidebar a.active {
+    background: #ffffff;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    transform: translateX(6px);
+}
+
+.sidebar a.active i {
+    color: #0b60d4;
+}
+
+/* NAVBAR HOVER BUTTONS */
+.nav-links a {
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.25s ease;
+}
+
+.nav-links a:hover {
+    background: #ffffff;
+    color: #0b60d4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* NAVBAR ACTIVE */
+.nav-links a.active-nav {
+    background: white;
+    color: #0b60d4;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+
+        /* MAIN CONTENT */
+        .container {
+            margin-left: 280px;
+            margin-top: 40px;
+            margin-bottom: 50px;
+            width: 70%;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b60d4;
+            font-size: 34px;
+        }
+
+        /* CLICKABLE HEADINGS */}
+        .section-title a {
+            font-size: 28px;
+            color: #0b60d4;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .section-title a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-top: 40px;
+        }
+
+        p, li {
+            font-size: 18px;
+            line-height: 30px;
+            color: #444;
+        }
+
+        ul {
+            margin-top: 10px;
+        }
+
+        /* BACK TO TOP BUTTON */
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0b60d4;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 22px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        #topBtn:hover {
+            background: #0b60d4;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0b60d4;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>Diabetic Retinopathy Predictor</h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="{{ url_for('predict') }}">Prediction</a> 
+        </div>
+    </div>
+
+    <!-- SIDE MENU (TEAL + ICONS) -->
+<div class="sidebar">
+    <a href="/dr">
+        <i class="fa-solid fa-disease"></i> Diabetic Retinopathy
+    </a>
+    <a href="/structure"><i class="fa-solid fa-eye"></i> Structure</a>
+    <a href="/diagnosis">
+        <i class="fa-solid fa-stethoscope"></i> How It Is Diagnosed
+    </a>
+    <a href="/symptoms">
+        <i class="fa-solid fa-heart-pulse"></i> Symptoms
+    </a>
+    <a href="/causes">
+        <i class="fa-solid fa-circle-info"></i> Causes
+    </a>
+    <a href="/prevention">
+        <i class="fa-solid fa-shield-heart"></i> Prevention
+    </a>
+    <a href="/treatment">
+        <i class="fa-solid fa-syringe"></i> Treatment
+    </a>
+</div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <h1>ABOUT DIABETIC RETINOPATHY</h1>
+
+        <!-- SECTION: DIABETIC RETINOPATHY -->
+        <div class="section">
+            <h2 class="section-title">
+                <a href="https://www.mayoclinic.org/diseases-conditions/diabetic-retinopathy/symptoms-causes/syc-20371611" target="_blank">
+                    DIABETIC RETINOPATHY
+                </a>
+            </h2>
+            <p>
+                Diabetic Retinopathy is a long-term diabetes-related eye disease that damages tiny blood vessels 
+                in the retina. If untreated, it may lead to vision loss or blindness. Early detection and regular 
+                checkups can prevent serious complications.
+            </p>
+        </div>
+
+        <!-- SECTION: STRUCTURE -->
+        <div class="section">
+            <h2 class="section-title">
+                <a href="https://www.mayoclinic.org/diseases-conditions/diabetic-retinopathy/symptoms-causes/syc-20371611" target="_blank">
+                    Structure
+                </a>
+            </h2>
+            <p>
+                Diabetic Retinopathy is a long-term diabetes-related eye disease that damages tiny blood vessels 
+                in the retina. If untreated, it may lead to vision loss or blindness. Early detection and regular 
+                checkups can prevent serious complications.
+            </p>
+        </div>
+
+        <!-- SECTION: CAUSES -->
+        <div class="section">
+            <h2 class="section-title">
+                <a href="https://www.aao.org/eye-health/diseases/what-is-diabetic-retinopathy" target="_blank">
+                    Causes
+                </a>
+            </h2>
+            <ul>
+                <li>High blood sugar damaging retinal vessels</li>
+                <li>Leakage of blood or fluid</li>
+                <li>Swelling of retinal tissues</li>
+                <li>Abnormal blood vessel growth</li>
+            </ul>
+        </div>
+
+        <!-- SECTION: SYMPTOMS -->
+        <div class="section">
+            <h2 class="section-title">
+                <a href="https://www.aao.org/eye-health/diseases/what-is-diabetic-retinopathy" target="_blank">
+                    Symptoms
+                </a>
+            </h2>
+            <ul>
+                <li>Blurred or fluctuating vision</li>
+                <li>Dark floaters or black spots</li>
+                <li>Difficulty seeing at night</li>
+                <li>Sudden vision loss</li>
+            </ul>
+        </div>
+
+        <!-- SECTION: RISKS -->
+        <div class="section">
+            <h2 class="section-title">
+                <a href="https://www.aao.org/eye-health/diseases/what-is-diabetic-retinopathy" target="_blank">
+                    Risks
+                </a>
+            </h2>
+            <ul>
+                <li>Long-term diabetes</li>
+                <li>High blood pressure</li>
+                <li>Smoking and unhealthy lifestyle</li>
+                <li>High cholesterol</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2025 Eye Disease Prediction System. All Rights Reserved.
+    </div>
+
+    <!-- JS -->
+    <script>
+        let topBtn = document.getElementById("topBtn");
+
+        window.onscroll = function () {
+            if (document.documentElement.scrollTop > 300) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+
+    
+
+</body>
+</html>
